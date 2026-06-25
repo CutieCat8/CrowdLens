@@ -1,0 +1,15 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# model weights (โหลดอัตโนมัติครั้งแรก)
+*.pt
+
+# วิดีโอผลลัพธ์ทดสอบ
+*.mp4
+!clips/*.mp4
