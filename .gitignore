@@ -1,6 +1,10 @@
 # secrets
 .env
 
+# windows
+desktop.ini
+Thumbs.db
+
 # python
 __pycache__/
 *.pyc
