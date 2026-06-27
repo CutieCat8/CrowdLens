@@ -218,8 +218,8 @@
 
   <div class="head anim" style="animation-delay:.04s">
     <div>
-      <h1>แดชบอร์ดตรวจจับฝูงชน</h1>
-      <p>เฝ้าความหนาแน่นแบบเรียลไทม์ · กาดกองต้า Smart Insight</p>
+      <h1>Crowd Detected Dashboard</h1>
+      <p>Real-time density monitoring · กาดกองต้า Smart Insight</p>
     </div>
   </div>
 
@@ -228,7 +228,7 @@
       <div class="cam-head">
         <div class="cam-title">
           <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m23 7-7 5 7 5V7Z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
-          <div><b>กล้องตรวจจับ</b><div class="md">ความหนาแน่น + การสัญจร (เส้นฝั่งขวา)</div></div>
+          <div><b>Detected Camera</b><div class="md">ความหนาแน่น + การสัญจร (เส้นฝั่งขวา)</div></div>
         </div>
         <div class="btns">
           <button class="btn warn" id="manualBtn" title="ส่งแจ้งเตือนเข้า LINE ทันที">
@@ -368,7 +368,7 @@ function render(s) {
   renderCamera(s.camera || {}, s.status);
   $("ovPeople").textContent = s.people;
 
-  const stats = [["indigo", s.in_count, "เข้า"], ["amber", s.out_count, "ออก"], ["", s.traffic, "สัญจรรวม"]];
+  const stats = [["indigo", s.in_count, "In"], ["amber", s.out_count, "Out"], ["", s.traffic, "Combined Traffic"]];
   $("stats").innerHTML = stats.map(([c, v, k]) =>
     `<div class="stat ${c}"><div class="v num">${v}</div><div class="k">${k}</div></div>`).join("");
 

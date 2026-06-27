@@ -4,7 +4,8 @@
 
 บทบาท:
   • เสิร์ฟหน้าเว็บ + GET /api/live (ตัวเลข/กราฟ/สถานะกล้อง) ให้ทุกเครื่องในวง LAN
-  • คุมกล้อง: POST /api/camera/start, /stop, /mode  (กล้องรันใน process เดียวกับเว็บ)
+  • คุมกล้อง: POST /api/camera/start, /stop  (กล้องรันใน process เดียวกับเว็บ)
+  • แจ้งเตือน: POST /api/alert/send (ส่ง LINE), /api/alert/dismiss (ยกเลิกคำขอ)
   • สตรีมภาพสด: GET /video_feed (MJPEG) เอาเฟรมจาก CameraWorker ไปแสดงบนหน้าเว็บ
 
 ดีไซน์: เปิดเว็บก่อนได้เลย ตัวเลข/ภาพจะเริ่มเมื่อ "กดเปิดกล้อง" บนหน้าเว็บ

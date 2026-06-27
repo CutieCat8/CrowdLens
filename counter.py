@@ -56,6 +56,7 @@ class LineCounter:
         self.in_count = 0
         self.out_count = 0
         self._last_side = {}   # track_id -> ฝั่งล่าสุดที่ "มั่นใจ" (+1/-1)
+        self._counted = {}     # track_id -> set ทิศที่นับไปแล้ว ('in'/'out') กันนับซ้ำตัวเดิม
 
     def _signed_distance(self, px, py):
         """ระยะมีเครื่องหมายจากเส้น (บอกทั้งฝั่งและระยะห่าง)"""
@@ -76,6 +77,14 @@ class LineCounter:
         direction = 'in' if side > prev else 'out'
         if self.invert:
             direction = 'out' if direction == 'in' else 'in'
+
+        # กันนับซ้ำ: track เดิมนับ 'เข้า' ได้ครั้งเดียว และ 'ออก' ได้ครั้งเดียว
+        # เดินข้ามไป-มาเกินนั้นไม่นับ จนกว่าจะออกเฟรมแล้ว track ID เปลี่ยน (ดู forget)
+        counted = self._counted.setdefault(track_id, set())
+        if direction in counted:
+            return None
+        counted.add(direction)
+
         if direction == 'in':
             self.in_count += 1
         else:
@@ -87,6 +96,7 @@ class LineCounter:
         for tid in list(self._last_side.keys()):
             if tid not in active_ids:
                 del self._last_side[tid]
+                self._counted.pop(tid, None)   # ลืมประวัติการนับด้วย → เลขใหม่นับใหม่ได้
 
     @property
     def net(self):
